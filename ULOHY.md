@@ -1,0 +1,101 @@
+# Osnova projektu a úlohy
+
+**Pamäť – tréning na každý deň.** Webová aplikácia s krátkymi hrami na
+precvičenie pamäti pre seniorov. Funguje v prehliadači na mobile, tablete aj
+počítači. Nevyžaduje inštaláciu ani prihlásenie.
+
+**Ľudia:** Robin (GitHub `Blyster111`) · isnopko-hub (GitHub `isnopko-hub`)
+
+---
+
+## Ako tento zoznam používame
+
+1. **Pred začatím úlohy** stiahni najnovšiu verziu (`git pull`), do riadku
+   úlohy napíš svoje meno za `Kto:` a hneď to nahraj na git (`git push`).
+   Druhý tak hneď vidí, že na úlohe už niekto robí.
+2. **Naraz rob na jednej, najviac dvoch úlohách.** Na úlohe, pri ktorej je
+   meno druhého človeka, nerob.
+3. **Po dokončení** zaškrtni políčko (`- [x]`) a zmenu nahraj spolu s kódom.
+4. **Novú úlohu** pripíš do správnej časti s ďalším voľným číslom. Úlohy
+   nemaž, iba ich zaškrtni. Pri zrušenej úlohe pripíš „zrušené“ a dôvod.
+5. Úlohy sa delia podľa súborov, aby sme neupravovali ten istý súbor naraz:
+   - každá hra je samostatný súbor v `js/games/` (ideálne vlastník = jeden človek),
+   - `js/app.js` (spoločné jadro) a `css/style.css` (vzhľad) upravujeme len
+     po dohode – sú spoločné pre všetko.
+
+Značky: `[ ]` voľné / rozrobené · `[x]` hotové · ⚠️ treba sa dohodnúť
+
+---
+
+## Zásady pre seniorov (platia pre každú úlohu)
+
+- Veľké písmo (základ 22 px), vysoký kontrast, tlačidlá aspoň 60–70 px vysoké.
+- Jedna vec na obrazovke, krátke vety, žiadne cudzie slová ani skratky.
+- Bez časového tlaku a trestov: chyba sa vždy dá opraviť, pomoc je vždy po ruke.
+- Povzbudzujúci tón („Podarilo sa!“), nikdy „Zlé“ alebo „Prehrali ste“.
+- Ovládanie ťuknutím, žiadne ťahanie ani dvojklik.
+- Všetko po slovensky so správnou diakritikou a skloňovaním.
+
+---
+
+## 1. Hotové (stav k 8. 12. 2026)
+
+- [x] **1.1** Kostra aplikácie: register hier, ukladanie postupu v prehliadači — Kto: Robin
+- [x] **1.2** Hra *Cesta písmen* (8 úrovní, automatické prispôsobenie obťažnosti) — Kto: Robin
+- [x] **1.3** Hra *Spoj, čo k sebe patrí* (slovné spojenia a príslovia, 8 úrovní) — Kto: Robin
+- [x] **1.4** Nový vzhľad, domovská obrazovka, denný cieľ 3 kolá, týždenný prehľad s kvietkami — Kto: Robin
+- [x] **1.5** Pravidlá spolupráce cez git (`CLAUDE.md`) a táto osnova — Kto: isnopko-hub
+
+## 2. Spoločné rozhodnutia (dohodnúť skôr, než sa pustíme do ďalšieho)
+
+- [ ] **2.1** ⚠️ Pre koho presne hru robíme (vek, mobil či tablet, samostatne alebo s pomocou rodiny) — Kto:
+- [ ] **2.2** ⚠️ Zoznam ďalších hier – vybrať 2–3, ktoré urobíme najprv (návrhy v časti 4) — Kto:
+- [ ] **2.3** ⚠️ Kde bude hra zverejnená (napr. GitHub Pages – zadarmo, adresa sa dá poslať SMS-kou) — Kto:
+- [ ] **2.4** ⚠️ Názov a logo aplikácie (teraz „Pamäť“) — Kto:
+
+## 3. Existujúce hry – vylepšenia a kontrola
+
+- [ ] **3.1** Prejsť zoznam slov v *Cesta písmen* (pravopis, vhodnosť, doplniť ďalšie) — Kto:
+- [ ] **3.2** Prejsť spojenia a príslovia v *Spoj, čo k sebe patrí*, doplniť ďalšie — Kto:
+- [ ] **3.3** Skontrolovať, či je začiatočná úroveň v oboch hrách primeraná (Cesta písmen začína na 3) — Kto:
+- [ ] **3.4** Krátky návod „Ako sa hrá“ pred prvým kolom každej hry — Kto:
+
+## 4. Nové hry (každá hra = jeden súbor v `js/games/`)
+
+- [ ] **4.1** Návrh: *Pexeso* – otáčanie kartičiek a hľadanie dvojíc — Kto:
+- [ ] **4.2** Návrh: *Nákupný zoznam* – zapamätať si položky a potom ich vybrať — Kto:
+- [ ] **4.3** Návrh: *Čo sa zmenilo?* – nájsť predmet, ktorý na obrázku pribudol alebo zmizol — Kto:
+- [ ] **4.4** Návrh: *Poradie* – zapamätať si poradie farieb alebo čísel — Kto:
+- [ ] **4.5** Návrh: *Doplň slovo* – dokončiť známu pieseň, básničku alebo pranostiku — Kto:
+
+## 5. Celá aplikácia (spoločné súbory – po dohode)
+
+- [ ] **5.1** Nastavenia: väčšie / menšie písmo, zvuk zap./vyp. — Kto:
+- [ ] **5.2** Zvuky pri správnej odpovedi a na konci kola (jemné, vypínateľné) — Kto:
+- [ ] **5.3** Možnosť vymazať postup a začať odznova (s potvrdením) — Kto:
+- [ ] **5.4** Fungovanie bez internetu: písma sú teraz z internetu, offline sa použije náhradné písmo — Kto:
+- [ ] **5.5** Pridanie na plochu mobilu ako aplikácia (ikona, PWA) — Kto:
+- [ ] **5.6** Prehľad postupu (koľko kôl a hviezdičiek za týždeň či mesiac) — Kto:
+
+## 6. Testovanie
+
+- [ ] **6.1** Vyskúšať na mobile s Androidom (Chrome) — Kto:
+- [ ] **6.2** Vyskúšať na iPhone alebo iPade (Safari) — Kto:
+- [ ] **6.3** Vyskúšať na počítači a pri zväčšenom písme v systéme — Kto:
+- [ ] **6.4** Kontrola prístupnosti (kontrast, čítačka obrazovky, veľkosť tlačidiel) — Kto:
+- [ ] **6.5** Vyskúšať so 2–3 skutočnými seniormi a zapísať, čo im robilo problém — Kto:
+
+## 7. Zverejnenie
+
+- [ ] **7.1** Zverejniť hru na internete (podľa rozhodnutia 2.3) — Kto:
+- [ ] **7.2** Krátky `README.md`: čo to je, ako to spustiť, odkaz na hru — Kto:
+- [ ] **7.3** Jednoduchý návod pre seniorov či rodinu, ako hru otvoriť — Kto:
+
+---
+
+## Poznámky a nápady
+
+_Sem píšte čokoľvek, čo zatiaľ nie je úloha: nápady, postrehy od seniorov,
+chyby, ktoré si niekto všimol._
+
+-

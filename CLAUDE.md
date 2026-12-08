@@ -16,6 +16,12 @@ cez spoločný repozitár `origin` (vetva `main`).
 4. Nikdy nepoužívaj `git push --force` ani iné príkazy, ktoré by mohli zmazať
    prácu druhého človeka.
 
+## Úlohy
+
+Zoznam úloh a kto na čom robí je v `ULOHY.md`. Pred prácou na úlohe skontroluj,
+či na nej nerobí druhý človek. Ak je voľná, zapíš k nej meno používateľa
+a nahraj to na git. Po dokončení úlohu zaškrtni.
+
 ## Komunikácia
 
 - S používateľmi komunikuj po slovensky.
