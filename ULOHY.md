@@ -63,7 +63,10 @@ Značky: `[ ]` voľné / rozrobené · `[x]` hotové · ⚠️ treba sa dohodnú
 ## 4. Nové hry (každá hra = jeden súbor v `js/games/`)
 
 - [ ] **4.1** Návrh: *Pexeso* – otáčanie kartičiek a hľadanie dvojíc — Kto:
-- [ ] **4.2** Návrh: *Nákupný zoznam* – zapamätať si položky a potom ich vybrať — Kto: Robin
+- [x] **4.2** Hra *Nákupný zoznam* – zapamätať si 5 vecí a vybrať ich v obchode (súbor `js/games/nakupny-zoznam.js`, obrázky `img/nakup/`) — Kto: Robin
+  - 20 predmetov s obrázkami vo flat štýle (vytvorené v ChatGPT), v každom kole sa náhodne vyberie 5,
+  - 6 úrovní: viac vecí v obchode, počtový príklad cestou do obchodu, zoznam len slovami bez obrázkov,
+  - nový farebný motív `sun` (žltý) v `css/style.css`.
 - [ ] **4.3** Návrh: *Čo sa zmenilo?* – nájsť predmet, ktorý na obrázku pribudol alebo zmizol — Kto:
 - [x] **4.4** Hra *Poradie farieb* – zapamätať si náhrdelník z korálok a navliecť ho v rovnakom poradí (súbor `js/games/poradie-farieb.js`; názov ešte možno zmeniť) — Kto: isnopko-hub
 - [ ] **4.5** Návrh: *Doplň slovo* – dokončiť známu pieseň, básničku alebo pranostiku — Kto:
