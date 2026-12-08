@@ -1150,8 +1150,12 @@ p { margin: 0 0 0.6rem; }
   object-fit: cover;
   pointer-events: none;
 }
-.scene-after { opacity: 0; }
-.scene.show-after .scene-after { opacity: 1; }
+.scene-patch {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.scene.show-after .scene-patch { opacity: 1; }
 .scene-curtain {
   position: absolute;
   inset: 0;
@@ -1182,9 +1186,7 @@ p { margin: 0 0 0.6rem; }
   border-radius: 50%;
   border: 5px solid var(--gold);
   background: transparent;
-  margin: -14px;
-  padding: 14px;
-  box-sizing: content-box;
+  box-sizing: border-box;
   box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9), 0 0 0 9999px rgba(30, 43, 58, 0.25);
   animation: exact-pulse 1.4s ease-in-out infinite;
 }

@@ -68,9 +68,11 @@ Značky: `[ ]` voľné / rozrobené · `[x]` hotové · ⚠️ treba sa dohodnú
   - 6 úrovní: viac vecí v obchode, počtový príklad cestou do obchodu, zoznam len slovami bez obrázkov,
   - nový farebný motív `sun` (žltý) v `css/style.css`.
 - [x] **4.3** Hra *Čo sa zmenilo?* – nájsť predmet, ktorý na obrázku pribudol alebo zmizol (súbor `js/games/co-sa-zmenilo.js`, obrázky `img/zmena/`) — Kto: Robin
-  - zatiaľ 1 testovacia scéna (obývačka u babky, zmiznú okuliare), scéna na výšku z ChatGPT,
-  - nápoveda príde sama: po 10 s vyznačí oblasť, po 20 s presné miesto,
-  - pozor: ChatGPT pri „úprave“ prekreslí celú scénu, preto zmenu robíme sami priamo na obrázku.- [x] **4.4** Hra *Poradie farieb* – zapamätať si náhrdelník z korálok a navliecť ho v rovnakom poradí (súbor `js/games/poradie-farieb.js`; názov ešte možno zmeniť) — Kto: isnopko-hub
+  - zatiaľ 1 scéna (obývačka u babky, na výšku z ChatGPT) s 20 variantmi zmeny: zmizne, vymení sa za inú vec, zmení farbu, vymenia si miesto,
+  - variant je malý výrez `img/zmena/obyvacka-NN.webp`, ktorý sa položí na pôvodný obrázok (súradnice sú v `co-sa-zmenilo.js`),
+  - nápoveda príde sama: po 10 s vyznačí oblasť, po 20 s krúžok okolo presného miesta,
+  - pozor: ChatGPT pri „úprave“ prekreslí celú scénu, preto zmenu robíme sami priamo na obrázku.
+- [x] **4.4** Hra *Poradie farieb* – zapamätať si náhrdelník z korálok a navliecť ho v rovnakom poradí (súbor `js/games/poradie-farieb.js`; názov ešte možno zmeniť) — Kto: isnopko-hub
 - [ ] **4.5** Návrh: *Doplň slovo* – dokončiť známu pieseň, básničku alebo pranostiku — Kto:
 - [ ] **4.6** Hra *Tváre a mená* – zapamätať si 3 až 6 ľudí (tvár, meno, záľuba) a potom priradiť mená k tváram (súbor `js/games/tvare-mena.js`) — Kto: isnopko-hub
 - [ ] **4.7** *Čo sa zmenilo?* – pridať ďalšie scény (kuchyňa, záhrada, dielňa, povala…) a úrovne podľa náročnosti — Kto:
