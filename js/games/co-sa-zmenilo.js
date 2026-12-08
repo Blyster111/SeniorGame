@@ -242,13 +242,43 @@
       later(function () {
         var panel = App.resultPanel({
           stars: stars,
-          body: [el('div', { class: 'result-label', text: r.scene.text }), compare],
+          body: [el('div', { class: 'result-label', text: r.scene.text }), beforeAfter(r.scene), compare],
           note: stars === 3 ? 'Na prvý raz! Máte bystré oko aj pamäť.' : 'Každé hľadanie precvičuje pozornosť aj pamäť.',
           onNext: startRound
         });
         resultBox.appendChild(panel.node);
         later(function () { panel.node.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 400);
       }, 1200);
+    }
+
+    // Priblížený výrez okolo zmeny: vľavo pôvodný stav, vpravo stav po zmene.
+    function beforeAfter(s) {
+      var a = s.area;
+      var zw = Math.min(1, Math.max(0.3, a.w * 2.2, a.h * SCENE_RATIO * 2.2));
+      var zh = zw / SCENE_RATIO;
+      var x0 = Math.min(1 - zw, Math.max(0, a.x + a.w / 2 - zw / 2));
+      var y0 = Math.min(1 - zh, Math.max(0, a.y + a.h / 2 - zh / 2));
+      function pane(label, withPatch) {
+        var parts = [el('img', { class: 'scene-img', src: DIR + s.image, alt: '', draggable: 'false' })];
+        if (withPatch) {
+          var p = el('img', { class: 'zoom-patch', src: DIR + s.patch, alt: '', draggable: 'false' });
+          p.style.left = (s.at[0] * 100) + '%';
+          p.style.top = (s.at[1] * 100) + '%';
+          p.style.width = (s.at[2] * 100) + '%';
+          p.style.height = (s.at[3] * 100) + '%';
+          parts.push(p);
+        }
+        var inner = el('div', { class: 'zoom-inner' }, parts);
+        inner.style.width = (100 / zw) + '%';
+        inner.style.height = (100 / zh) + '%';
+        inner.style.left = (-x0 / zw * 100) + '%';
+        inner.style.top = (-y0 / zh * 100) + '%';
+        return el('figure', { class: 'zoom-pane' }, [
+          el('div', { class: 'zoom-box', role: 'img', 'aria-label': label }, [inner]),
+          el('figcaption', { text: label })
+        ]);
+      }
+      return el('div', { class: 'before-after' }, [pane('Predtým', false), pane('Teraz', true)]);
     }
 
     startRound();

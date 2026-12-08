@@ -1204,6 +1204,27 @@ p { margin: 0 0 0.6rem; }
   animation: found-ring 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both;
 }
 .result .btn-secondary { width: 100%; margin-top: 10px; }
+.before-after {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0 4px;
+}
+.zoom-pane { margin: 0; text-align: center; }
+.zoom-box {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 0 0 3px var(--deeper);
+}
+.zoom-inner { position: absolute; }
+.zoom-patch { position: absolute; pointer-events: none; }
+.zoom-pane figcaption {
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
 
 @keyframes miss-pop {
   0% { transform: scale(0.4); opacity: 0; }
