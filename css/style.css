@@ -572,6 +572,85 @@ p { margin: 0 0 0.6rem; }
   50% { background: var(--sun-soft); }
 }
 
+/* ---------- Záhrada ---------- */
+
+.garden-card {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 16px;
+  margin-bottom: 26px;
+  box-shadow: inset 0 0 0 2px var(--edge), 0 5px 0 var(--edge);
+}
+.garden-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.garden-card-head h2 { margin: 0; font-size: 1.2rem; }
+.garden-count { font-size: 0.85rem; font-weight: 700; color: var(--green); }
+.garden-card p { margin: 0 0 12px; font-weight: 700; }
+.garden-mini {
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(#E3F1F8, #EEF6EA);
+  margin-bottom: 12px;
+}
+.garden-mini svg, .garden-scene svg { display: block; width: 100%; height: auto; }
+
+.garden-summary { font-size: 1.1rem; font-weight: 700; margin: 0 0 4px; }
+.garden-today { color: var(--ink-soft); font-weight: 700; margin: 0 0 14px; }
+.garden-scene {
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px var(--green-dark);
+  margin: 0 0 14px;
+}
+.garden-info {
+  min-height: 3.4rem;
+  padding: 10px 14px;
+  margin: 0 0 14px;
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 2px var(--green-soft);
+  font-weight: 700;
+}
+.plant { cursor: pointer; outline: none; }
+.plant-pick { fill: rgba(255, 255, 255, 0); stroke: none; }
+.plant.is-picked .plant-pick, .plant:focus-visible .plant-pick {
+  fill: rgba(255, 255, 255, 0.6);
+  stroke: var(--gold);
+  stroke-width: 3;
+}
+.plant-grow {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: grow 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.garden-legend { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.garden-legend li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--white);
+  border-radius: 14px;
+  font-size: 0.95rem;
+}
+.legend-icon { width: 40px; height: 52px; flex: none; }
+.legend-icon svg { display: block; width: 100%; height: 100%; }
+.result-goal { flex-wrap: wrap; }
+.result-goal > span:not([class]) { flex: 1; }
+.result-goal .btn { width: 100%; }
+
+@keyframes grow {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
 /* ---------- Animácie ---------- */
 
 @keyframes nudge {

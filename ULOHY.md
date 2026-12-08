@@ -76,7 +76,8 @@ Značky: `[ ]` voľné / rozrobené · `[x]` hotové · ⚠️ treba sa dohodnú
 - [ ] **5.4** Fungovanie bez internetu: písma sú teraz z internetu, offline sa použije náhradné písmo — Kto:
 - [ ] **5.5** Pridanie na plochu mobilu ako aplikácia (ikona, PWA) — Kto:
 - [ ] **5.6** Prehľad postupu (koľko kôl a hviezdičiek za týždeň či mesiac) — Kto:
-- [ ] **5.7** Grafická záhrada, v ktorej za každý deň tréningu pribudne kvietok — Kto: isnopko-hub
+- [x] **5.7** Grafická záhrada, v ktorej za každý deň tréningu pribudne kvietok — Kto: isnopko-hub
+- [ ] **5.8** Motivačné ocenenia (napr. za 7 dní po sebe, 50 kôl, prvý rozkvitnutý kvietok) — Kto:
 
 ## 6. Testovanie
 
@@ -99,5 +100,6 @@ Značky: `[ ]` voľné / rozrobené · `[x]` hotové · ⚠️ treba sa dohodnú
 _Sem píšte čokoľvek, čo zatiaľ nie je úloha: nápady, postrehy od seniorov,
 chyby, ktoré si niekto všimol._
 - Vytvoriť graficky záhradu, kde budú pribúdať kvietky. → úloha 5.7
+- Zvuky → úloha 5.2, motivačné ocenenia → úloha 5.8
 
 -

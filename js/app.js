@@ -264,8 +264,23 @@
         el('h1', { text: greeting() })
       ]),
       weekCard(stats),
+      App.garden ? App.garden.homeCard(openGarden) : null,
       el('h2', { class: 'section-title', text: 'Vyberte si hru' })
     ].concat(cards)));
+  }
+
+  function openGarden() {
+    clearScreen();
+    document.body.setAttribute('data-theme', 'green');
+    var body = el('div', { class: 'garden-body' });
+    root.appendChild(el('div', { class: 'screen garden-screen', 'data-theme': 'green' }, [
+      el('header', { class: 'game-head' }, [
+        el('button', { class: 'btn btn-back', type: 'button', text: '‹ Domov', onclick: showHome })
+      ]),
+      el('h1', { class: 'game-title', text: 'Moja záhrada' }),
+      body
+    ]));
+    unmountCurrent = App.garden.mount(body, { goHome: showHome }) || null;
   }
 
   function startGame(id) {
@@ -344,8 +359,13 @@
     if (todayRounds === DAILY_GOAL) {
       goal = el('div', { class: 'result-goal is-done' }, [
         svg(FLOWER, 'result-goal-icon'),
-        el('span', { text: 'Dnešný cieľ je splnený! Vo vašom týždni rozkvitol kvietok.' })
+        el('span', { text: 'Dnešný cieľ je splnený! Vo vašej záhrade rozkvitol kvietok.' })
       ]);
+      if (App.garden) {
+        goal.appendChild(el('button', {
+          class: 'btn btn-secondary', type: 'button', text: 'Pozrieť záhradu', onclick: openGarden
+        }));
+      }
     } else if (todayRounds < DAILY_GOAL) {
       var left = DAILY_GOAL - todayRounds;
       goal = el('div', { class: 'result-goal' }, [
@@ -380,6 +400,10 @@
     starsFor: starsFor,
     resultPanel: resultPanel,
     levelNote: levelNote,
+    plural: plural,
+    dayKey: dayKey,
+    dailyGoal: DAILY_GOAL,
+    loadActivity: function () { return loadAll().activity || {}; },
     registerGame: function (game) { games.push(game); },
     loadGameState: function (id, defaults) {
       var all = loadAll();
