@@ -78,6 +78,13 @@ Značky: `[ ]` voľné / rozrobené · `[x]` hotové · ⚠️ treba sa dohodnú
 - [ ] **5.6** Prehľad postupu (koľko kôl a hviezdičiek za týždeň či mesiac) — Kto:
 - [x] **5.7** Grafická záhrada, v ktorej za každý deň tréningu pribudne kvietok — Kto: isnopko-hub
 - [ ] **5.8** Motivačné ocenenia (napr. za 7 dní po sebe, 50 kôl, prvý rozkvitnutý kvietok) — Kto:
+- [ ] **5.9** Záhrada po mesiacoch, aby nenarástla priveľmi (súbor `js/garden.js`) — Kto:
+  - záhrada ukazuje len kvietky aktuálneho mesiaca (najviac 31, teda 5–6 záhonov),
+  - staršie mesiace sa dajú pozrieť tlačidlami „‹ November“ / „December ›“,
+  - na konci mesiaca sa kvietky zviažu do kytice, ktorá sa postaví na poličku
+    (napr. „Kytica za november – 24 kvietkov“),
+  - polička s kyticami sa dá spojiť s ocenením v úlohe 5.8,
+  - neskôr možný doplnok: vzhľad záhrady podľa ročného obdobia.
 
 ## 6. Testovanie
 
