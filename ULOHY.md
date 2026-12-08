@@ -67,7 +67,7 @@ Značky: `[ ]` voľné / rozrobené · `[x]` hotové · ⚠️ treba sa dohodnú
   - 20 predmetov s obrázkami vo flat štýle (vytvorené v ChatGPT), v každom kole sa náhodne vyberie 5,
   - 6 úrovní: viac vecí v obchode, počtový príklad cestou do obchodu, zoznam len slovami bez obrázkov,
   - nový farebný motív `sun` (žltý) v `css/style.css`.
-- [ ] **4.3** Návrh: *Čo sa zmenilo?* – nájsť predmet, ktorý na obrázku pribudol alebo zmizol — Kto:
+- [ ] **4.3** Návrh: *Čo sa zmenilo?* – nájsť predmet, ktorý na obrázku pribudol alebo zmizol — Kto: Robin
 - [x] **4.4** Hra *Poradie farieb* – zapamätať si náhrdelník z korálok a navliecť ho v rovnakom poradí (súbor `js/games/poradie-farieb.js`; názov ešte možno zmeniť) — Kto: isnopko-hub
 - [ ] **4.5** Návrh: *Doplň slovo* – dokončiť známu pieseň, básničku alebo pranostiku — Kto:
 - [ ] **4.6** Hra *Tváre a mená* – zapamätať si 3 až 6 ľudí (tvár, meno, záľuba) a potom priradiť mená k tváram (súbor `js/games/tvare-mena.js`) — Kto: isnopko-hub
