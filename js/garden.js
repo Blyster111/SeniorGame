@@ -38,6 +38,8 @@
     [-44, -88], [44, -88], [-17, -124], [17, -124], [-34, -72], [34, -72], [0, -136], [-46, -112], [46, -112]
   ];
 
+  function sfx(name, opts) { if (App.sound) App.sound.play(name, opts); }
+
   function cap(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
 
   function hash(str) {
@@ -275,7 +277,21 @@
 
     var overlay;
     var lastFocus = document.activeElement;
+
+    // Zvuky naladené na animáciu: váza, potom každý kvet o tón vyššie, nakoniec zvonkohra.
+    var soundTimers = [];
+    function soundAt(ms, name, o) {
+      soundTimers.push(setTimeout(function () { sfx(name, o); }, ms));
+    }
+    soundAt(350, 'show');
+    var shown = Math.min(plants.length, BOUQUET_SLOTS.length);
+    for (var i = 0; i < shown; i++) {
+      soundAt(FLOWER_START_MS + i * FLOWER_STEP_MS + 150, 'bead', { step: Math.floor(i * 8 / Math.max(shown, 1)) });
+    }
+    soundAt(end - 300, 'perfect');
+
     function close() {
+      soundTimers.forEach(clearTimeout);
       document.removeEventListener('keydown', onKey);
       overlay.classList.add('is-closing');
       setTimeout(function () { overlay.remove(); }, 280);
@@ -510,6 +526,7 @@
         function pick() {
           if (picked) picked.classList.remove('is-picked');
           picked = node;
+          sfx('tap');
           node.classList.add('is-picked');
           info.textContent = node.getAttribute('aria-label');
         }

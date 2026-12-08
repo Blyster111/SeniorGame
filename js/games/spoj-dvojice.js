@@ -71,6 +71,7 @@
   var PAIR_COLORS = 8;
   var WRONG_MS = 700;
 
+  function sfx(name, opts) { if (App.sound) App.sound.play(name, opts); }
   function rand(n) { return Math.floor(Math.random() * n); }
 
   function shuffle(list) {
@@ -202,6 +203,7 @@
       var sel = r.selected;
       if (!sel || sel.side === side) {
         select(sel && sel.tile === tile ? null : { side: side, pairIdx: pairIdx, tile: tile });
+        sfx('tap');
         return;
       }
       select(null);
@@ -210,6 +212,7 @@
         return;
       }
       r.mistakes++;
+      sfx('wrong');
       [sel.tile, tile].forEach(function (t) {
         t.classList.add('wrong');
         later(function () { t.classList.remove('wrong'); }, WRONG_MS);
@@ -230,6 +233,7 @@
         t.setAttribute('aria-disabled', 'true');
       });
       r.matched = n;
+      if (r.matched < r.pairs.length) sfx('right', { step: n - 1 }); // posledná dvojica zaznie záverečnou melódiou
       var p = r.pairs[pairIdx];
       feedback.className = 'feedback ok';
       feedback.textContent = 'Správne: ' + p[0] + ' ' + p[1];
@@ -246,6 +250,7 @@
       var target = r.selected ? r.selected.pairIdx : open[rand(open.length)];
       select(null);
       r.hints++;
+      sfx('show');
       [r.left[target], r.right[target]].forEach(function (t) { t.classList.add('hint'); });
       feedback.className = 'feedback';
       feedback.textContent = 'Blikajúce políčka patria k sebe. Ťuknite na ne.';

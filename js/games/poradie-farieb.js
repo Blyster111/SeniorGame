@@ -171,8 +171,8 @@
 
       patternRow.setAttribute('aria-label', 'Predloha: ' + pattern.map(beadLabel).join(', '));
       patternRow.textContent = '';
-      pattern.forEach(function (c) {
-        var bead = el('span', { class: 'bead' });
+      pattern.forEach(function (c, idx) {
+        var bead = el('span', { class: 'bead', style: '--i:' + idx });
         bead.innerHTML = beadSvg(c);
         patternRow.appendChild(bead);
       });
@@ -181,7 +181,13 @@
       round.tray.forEach(function (c) {
         var btn = el('button', {
           class: 'tray-bead', type: 'button', 'aria-label': 'Navliecť: ' + beadLabel(c),
-          onclick: function () { addBead(c); }
+          onclick: function () {
+            // korálka v zásobníku krátko poskočí, nech je vidieť, že sa ťuknutie podarilo
+            btn.classList.remove('tapped');
+            void btn.offsetWidth;
+            btn.classList.add('tapped');
+            addBead(c);
+          }
         }, [el('span', { class: 'bead' }), el('span', { class: 'tray-name', text: c.name })]);
         btn.firstChild.innerHTML = beadSvg(c);
         tray.appendChild(btn);
@@ -250,22 +256,24 @@
       showPattern();
     }
 
-    function renderAnswer() {
+    // justAdded: index práve navlečenej korálky – iba tá spadne na šnúrku s animáciou.
+    function renderAnswer(justAdded) {
       var r = round;
       var next = r.answer.indexOf(null);
       answerRow.textContent = '';
+      answerRow.classList.remove('wave');
       r.answer.forEach(function (c, i) {
         var slot;
         if (c) {
           slot = el('button', {
-            class: 'bead slot-filled', type: 'button',
+            class: 'bead slot-filled' + (i === justAdded ? ' just-added' : ''), type: 'button', style: '--i:' + i,
             'aria-label': (i + 1) + '. miesto: ' + beadLabel(c) + '. Ťuknutím ju vrátite.',
             onclick: function () { removeBead(i); }
           });
           slot.innerHTML = beadSvg(c);
         } else {
           slot = el('span', {
-            class: 'bead slot-empty' + (i === next && r.phase === 'play' ? ' is-next' : ''),
+            class: 'bead slot-empty' + (i === next && r.phase === 'play' ? ' is-next' : ''), style: '--i:' + i,
             'aria-label': (i + 1) + '. miesto: prázdne', text: String(i + 1)
           });
         }
@@ -284,7 +292,7 @@
       r.answer[i] = c;
       sfx('bead', { step: i });
       feedback.textContent = '';
-      renderAnswer();
+      renderAnswer(i);
       if (r.answer.indexOf(null) === -1) {
         feedback.className = 'feedback ok';
         feedback.textContent = 'Náhrdelník je navlečený. Stlačte Hotovo.';
@@ -347,8 +355,10 @@
 
       // Výsledok až po označení všetkých korálok.
       later(function () {
-        if (correct === n) instruction.textContent = 'Presne podľa predlohy!';
-        sfx(stars === 3 ? 'perfect' : stars === 2 ? 'good' : 'tryAgain');
+        if (correct === n) {
+          instruction.textContent = 'Presne podľa predlohy!';
+          answerRow.classList.add('wave'); // korálky radostne poskočia jedna po druhej
+        }
         var panel = App.resultPanel({
           stars: stars,
           body: [el('div', {

@@ -352,6 +352,7 @@
   // Zapíše kolo do denného postupu a vráti panel s výsledkom.
   function resultPanel(opts) {
     var todayRounds = recordRound(opts.stars);
+    if (App.sound) App.sound.play(opts.stars === 3 ? 'perfect' : opts.stars === 2 ? 'good' : 'tryAgain');
     var title = opts.stars === 3 ? 'Výborne!' : opts.stars === 2 ? 'Veľmi dobre!' : 'Podarilo sa!';
     var starsEl = el('div', {
       class: 'result-stars', role: 'img',

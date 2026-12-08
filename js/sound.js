@@ -66,6 +66,8 @@
   var SOUNDS = {
     // ťuknutie / navlečenie korálky – každé ďalšie miesto o tón vyššie
     bead: function (o) { tone(note(o.step), 0, 0.28, { overtone: true }); },
+    // obyčajné ťuknutie / výber (napr. slovo v hre Spoj, kvietok v záhrade)
+    tap: function () { tone(698.46, 0, 0.16, { volume: 0.55 }); },
     // vrátenie korálky – krátky klesajúci tón
     remove: function () { tone(523.25, 0, 0.22, { slideTo: 392, volume: 0.7 }); },
     // predloha sa ukáže – dva jemné zvončeky

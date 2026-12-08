@@ -43,6 +43,7 @@
   var MISSES_BEFORE_HINT = 3;
   var DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]];
 
+  function sfx(name, opts) { if (App.sound) App.sound.play(name, opts); }
   function rand(n) { return Math.floor(Math.random() * n); }
   function pick(list) { return list[rand(list.length)]; }
   function letters(word) { return Array.from(word); }
@@ -202,6 +203,7 @@
       var r = round;
       r.phase = 'show';
       instruction.textContent = 'Zapamätajte si cestu od bodky po šípku.';
+      sfx('show');
       feedback.textContent = '';
       actions.hidden = true;
       r.board.classList.add('letters-hidden');
@@ -228,6 +230,7 @@
     function beginPlay() {
       var r = round;
       r.phase = 'play';
+      sfx('cover');
       progress.classList.remove('active');
       r.overlay.setAttribute('hidden', '');
       r.board.classList.remove('letters-hidden');
@@ -254,6 +257,8 @@
         cell.classList.remove('hint', 'wrong', 'start-hint');
         cell.classList.add('visited');
         slots.children[r.step].textContent = r.wordLetters[r.step];
+        // každé ďalšie písmeno o tón vyššie; posledné zaznie záverečnou melódiou
+        if (r.step < r.path.length - 1) sfx('bead', { step: r.step });
         r.step++;
         r.missesAtStep = 0;
         feedback.textContent = '';
@@ -265,6 +270,7 @@
 
       r.mistakes++;
       r.missesAtStep++;
+      sfx('wrong');
       cell.classList.add('wrong');
       later(function () { cell.classList.remove('wrong'); }, 700);
       if (r.missesAtStep >= MISSES_BEFORE_HINT) {
