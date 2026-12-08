@@ -100,7 +100,10 @@
         flip: (h >>> 8) & 1,
         dx: ((h >>> 10) % 11) - 5,
         dy: ((h >>> 14) % 7) - 3,
-        scale: 0.94 + ((h >>> 18) % 12) / 100
+        scale: 0.94 + ((h >>> 18) % 12) / 100,
+        // každý kvietok sa kýve vo vetre trochu inak
+        swayMs: 3200 + ((h >>> 21) % 18) * 100,
+        swayDelay: -((h >>> 3) % 40) * 100
       };
     });
   }
@@ -195,8 +198,37 @@
     return '<g' + attrs + ' transform="translate(' + x + ' ' + y + ')">' +
       (interactive ? '<ellipse class="plant-pick" cx="0" cy="-24" rx="25" ry="31"/>' : '') +
       '<ellipse cx="0" cy="1.5" rx="12" ry="3" fill="#5C4128" opacity="0.25"/>' +
-      '<g transform="scale(' + p.scale + ')"><g class="plant-grow" style="--d:' + delay + 'ms">' + flowerSvg(p) + '</g></g>' +
+      '<g transform="scale(' + p.scale + ')"><g class="plant-grow" style="--d:' + delay + 'ms">' +
+      '<g class="plant-sway" style="--sw:' + p.swayMs + 'ms;--sd:' + p.swayDelay + 'ms">' + flowerSvg(p) + '</g>' +
+      '</g></g>' +
+      (p.isToday && interactive ? todaySparks() : '') +
       '</g>';
+  }
+
+  // Hviezdičky, ktoré žiaria okolo dnešného kvietka.
+  function todaySparks() {
+    return [[-20, -46, 0], [19, -54, 700], [16, -18, 1400]].map(function (s) {
+      return '<g transform="translate(' + s[0] + ' ' + s[1] + ')"><path class="garden-spark" style="--d:' + s[2] + 'ms"' +
+        ' d="M0 -5L1.3 -1.3L5 0L1.3 1.3L0 5L-1.3 1.3L-5 0L-1.3 -1.3Z" fill="#F6C945" stroke="#C48A00" stroke-width="0.6"/></g>';
+    }).join('');
+  }
+
+  function reducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  // Motýľ letí po slučke nad záhradou (SVG animateMotion), krídla mávajú.
+  function butterfly(path, durS, colors, delayS) {
+    return '<g class="butterfly">' +
+      '<animateMotion path="' + path + '" dur="' + durS + 's" begin="' + (delayS || 0) + 's" repeatCount="indefinite" rotate="auto"/>' +
+      '<g transform="rotate(90) scale(1.8)">' +
+      '<g class="wing wing-l"><ellipse cx="-5" cy="-3" rx="5" ry="4" fill="' + colors[0] + '" stroke="' + colors[1] + '" stroke-width="0.8"/>' +
+      '<ellipse cx="-4" cy="3" rx="3.5" ry="3" fill="' + colors[0] + '" stroke="' + colors[1] + '" stroke-width="0.8"/></g>' +
+      '<g class="wing wing-r"><ellipse cx="5" cy="-3" rx="5" ry="4" fill="' + colors[0] + '" stroke="' + colors[1] + '" stroke-width="0.8"/>' +
+      '<ellipse cx="4" cy="3" rx="3.5" ry="3" fill="' + colors[0] + '" stroke="' + colors[1] + '" stroke-width="0.8"/></g>' +
+      '<ellipse rx="1.3" ry="5.5" fill="#3A2A1E"/>' +
+      '<path d="M-0.5 -5Q-2 -8 -3 -9M0.5 -5Q2 -8 3 -9" fill="none" stroke="#3A2A1E" stroke-width="0.6"/>' +
+      '</g></g>';
   }
 
   function mound(x, y) {
@@ -346,9 +378,21 @@
       '<stop offset="0" stop-color="#CDE6F6"/><stop offset="1" stop-color="#EEF6EA"/></linearGradient></defs>' +
       '<rect width="' + W + '" height="' + height + '" fill="#A6D38D"/>' +
       '<rect width="' + W + '" height="' + (TOP - 6) + '" fill="url(#garden-sky)"/>' +
-      '<circle cx="306" cy="38" r="27" fill="#F8D66B" opacity="0.35"/><circle cx="306" cy="38" r="19" fill="#F6C945"/>' +
-      '<g fill="#FFFFFF"><ellipse cx="70" cy="34" rx="26" ry="10"/><ellipse cx="88" cy="28" rx="16" ry="11"/>' +
-      '<ellipse cx="190" cy="50" rx="20" ry="8"/><ellipse cx="203" cy="45" rx="12" ry="8"/></g>' +
+      // slnko s pomaly sa otáčajúcimi lúčmi
+      '<g class="sun-rays" stroke="#F6C945" stroke-width="3" stroke-linecap="round">' +
+      (function () {
+        var rays = '';
+        for (var k = 0; k < 12; k++) {
+          var a = k * Math.PI / 6;
+          rays += '<line x1="' + (306 + Math.cos(a) * 25).toFixed(1) + '" y1="' + (38 + Math.sin(a) * 25).toFixed(1) +
+            '" x2="' + (306 + Math.cos(a) * 32).toFixed(1) + '" y2="' + (38 + Math.sin(a) * 32).toFixed(1) + '"/>';
+        }
+        return rays;
+      })() + '</g>' +
+      '<circle class="sun-glow" cx="306" cy="38" r="27" fill="#F8D66B" opacity="0.35"/><circle cx="306" cy="38" r="19" fill="#F6C945"/>' +
+      // mraky sa pomaly posúvajú
+      '<g class="cloud cloud-a" fill="#FFFFFF"><ellipse cx="70" cy="34" rx="26" ry="10"/><ellipse cx="88" cy="28" rx="16" ry="11"/></g>' +
+      '<g class="cloud cloud-b" fill="#FFFFFF"><ellipse cx="190" cy="50" rx="20" ry="8"/><ellipse cx="203" cy="45" rx="12" ry="8"/></g>' +
       '<path d="M0 92Q70 58 150 84T300 76T360 80V' + TOP + 'H0Z" fill="#BEDFA6"/>';
 
     out += '<g fill="#FFFFFF" stroke="#B8C4BE" stroke-width="1.2">' +
@@ -373,6 +417,18 @@
       var row = Math.floor(i / PER_ROW), col = i % PER_ROW;
       out += plantGroup(p, slotX(row, col) + p.dx, TOP + row * ROW_H + 60 + p.dy, i, true);
     });
+
+    // Motýle prilákajú až rozkvitnuté kvietky: prvý od 1 kvietka, druhý od 10.
+    var bloomed = plants.filter(function (p) { return p.bloom; }).length;
+    if (bloomed && !reducedMotion()) {
+      var low = Math.min(height - 30, TOP + 60);
+      out += butterfly('M40 ' + (low - 10) + 'C100 ' + (TOP - 30) + ' 170 ' + (low + 20) + ' 230 ' + (TOP - 5) +
+        'S340 ' + (TOP - 40) + ' 310 ' + low + 'S150 ' + (low + 10) + ' 40 ' + (low - 10) + 'Z', 22, ['#F6A04D', '#9A4300']);
+      if (bloomed >= 10) {
+        out += butterfly('M320 ' + (TOP + 20) + 'C250 ' + (TOP - 40) + ' 160 ' + (TOP + 40) + ' 90 ' + (TOP - 10) +
+          'S20 ' + (TOP + 50) + ' 120 ' + (TOP + 70) + 'S300 ' + (TOP + 60) + ' 320 ' + (TOP + 20) + 'Z', 27, ['#9CC7EE', '#22598A'], 4);
+      }
+    }
     return out + '</svg>';
   }
 
@@ -528,6 +584,11 @@
           picked = node;
           sfx('tap');
           node.classList.add('is-picked');
+          // kvietok poskočí (animácia sa spustí znova aj pri opakovanom ťuknutí)
+          var grow = node.querySelector('.plant-grow');
+          grow.classList.remove('hop');
+          void grow.getBoundingClientRect();
+          grow.classList.add('hop');
           info.textContent = node.getAttribute('aria-label');
         }
         node.addEventListener('click', pick);
