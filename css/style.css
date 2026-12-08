@@ -47,6 +47,7 @@
 [data-theme="blue"] { --soft: var(--blue-soft); --page: var(--blue-page); --deep: var(--blue); --deeper: var(--blue-dark); }
 [data-theme="rose"] { --soft: var(--rose-soft); --page: #FBEFF3; --deep: #A33C62; --deeper: #6E2240; }
 [data-theme="sun"] { --soft: var(--sun-soft); --page: #FCF6E0; --deep: #8A6100; --deeper: #5C4000; }
+[data-theme="violet"] { --soft: #E2DAF0; --page: #F3F0F8; --deep: #5B4A8A; --deeper: #3B2F60; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -1253,3 +1254,75 @@ p { margin: 0 0 0.6rem; }
   .game-preview { width: 76px; height: 76px; padding: 10px; }
   .match { gap: 10px; }
 }
+
+/* ---------- Hra Tváre a mená ---------- */
+.faces-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  max-width: 720px;
+  margin: 0 auto 16px;
+}
+@media (min-width: 640px) { .faces-grid { grid-template-columns: repeat(2, 1fr); } }
+.face-card {
+  margin: 0;
+  background: var(--white);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px var(--soft), 0 4px 0 var(--soft);
+  animation: bq-fade-up 0.6s ease-out both;
+  animation-delay: calc(var(--i, 0) * 120ms);
+}
+.face-portrait svg, .face-big svg { display: block; width: 100%; height: auto; }
+.face-card { display: grid; grid-template-columns: 112px 1fr; align-items: center; }
+.face-card figcaption { padding: 8px 14px; text-align: left; }
+.face-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--deeper);
+  line-height: 1.2;
+}
+.face-hobby { display: block; font-size: 0.95rem; font-weight: 700; color: var(--ink-soft); line-height: 1.3; margin-top: 2px; }
+.faces-recap { margin: 14px 0 4px; gap: 8px; }
+.faces-recap .face-card { grid-template-columns: 76px 1fr; text-align: left; }
+.faces-recap .face-name { font-size: 1.1rem; }
+.faces-recap .face-hobby { font-size: 0.85rem; }
+
+.faces-quiz { max-width: 520px; margin: 0 auto; text-align: center; }
+.face-counter { margin: 0 0 8px; font-weight: 800; color: var(--ink-soft); }
+.face-big {
+  width: min(190px, 46vw, max(120px, 100vh - 520px));
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 3px var(--soft), 0 5px 0 var(--soft);
+  transition: box-shadow 0.3s;
+}
+.face-big.is-in { animation: bq-fade-up 0.45s ease-out both; }
+.face-big.is-right { box-shadow: 0 0 0 4px var(--green), 0 5px 0 var(--green-dark); }
+.face-question { font-size: 1.4rem; margin: 10px 0 10px; color: var(--deeper); }
+.face-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.face-options.is-hobby { grid-template-columns: 1fr; }
+.face-option {
+  min-height: 64px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--deeper);
+  background: var(--white);
+  border: 0;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 2px var(--edge), 0 4px 0 var(--edge);
+  cursor: pointer;
+}
+.face-options.is-hobby .face-option { font-size: 1.05rem; }
+.face-option:active:not(:disabled) { transform: translateY(3px); box-shadow: inset 0 0 0 2px var(--edge), 0 1px 0 var(--edge); }
+.face-option:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+.face-option.is-right { background: var(--green-soft); color: var(--green-dark); box-shadow: inset 0 0 0 3px var(--green), 0 4px 0 var(--green); }
+.face-option.is-wrong { background: #F3EEE8; color: #8A8178; text-decoration: line-through; box-shadow: inset 0 0 0 2px #DDD3C8; }
+.face-option:disabled { cursor: default; }
+.face-option:disabled:not(.is-right):not(.is-wrong) { opacity: 0.55; }
+.feedback.hint { color: var(--warn); }

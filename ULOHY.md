@@ -74,7 +74,12 @@ Značky: `[ ]` voľné / rozrobené · `[x]` hotové · ⚠️ treba sa dohodnú
   - pozor: ChatGPT pri „úprave“ prekreslí celú scénu, preto zmenu robíme sami priamo na obrázku.
 - [x] **4.4** Hra *Poradie farieb* – zapamätať si náhrdelník z korálok a navliecť ho v rovnakom poradí (súbor `js/games/poradie-farieb.js`; názov ešte možno zmeniť) — Kto: isnopko-hub
 - [ ] **4.5** Návrh: *Doplň slovo* – dokončiť známu pieseň, básničku alebo pranostiku — Kto:
-- [ ] **4.6** Hra *Tváre a mená* – zapamätať si 3 až 6 ľudí (tvár, meno, záľuba) a potom priradiť mená k tváram (súbor `js/games/tvare-mena.js`) — Kto: isnopko-hub
+- [x] **4.6** Hra *Tváre a mená* – zapamätať si 3 až 6 ľudí (tvár, meno, záľuba) a potom priradiť mená k tváram (súbor `js/games/tvare-mena.js`) — Kto: isnopko-hub
+  - tváre sú kreslené v kóde (SVG), v každom kole iné: účes, farba vlasov, okuliare, fúzy, oblečenie,
+  - mená ľudí v jednom kole sa nezačínajú rovnakým písmenom, záľuby sa neopakujú,
+  - 8 úrovní: 3 → 6 ľudí, od 3. úrovne aj otázka na záľubu, na najvyšších úrovniach mená navyše,
+  - bez časového limitu, pri chybe sa dá skúsiť znova, na konci sa všetci ukážu ešte raz,
+  - nový farebný motív `violet` (fialový) v `css/style.css`.
 - [ ] **4.7** *Čo sa zmenilo?* – pridať ďalšie scény (kuchyňa, záhrada, dielňa, povala…) a úrovne podľa náročnosti — Kto:
 
 ## 5. Celá aplikácia (spoločné súbory – po dohode)
