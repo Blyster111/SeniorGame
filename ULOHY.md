@@ -65,7 +65,7 @@ Značky: `[ ]` voľné / rozrobené · `[x]` hotové · ⚠️ treba sa dohodnú
 - [ ] **4.1** Návrh: *Pexeso* – otáčanie kartičiek a hľadanie dvojíc — Kto:
 - [ ] **4.2** Návrh: *Nákupný zoznam* – zapamätať si položky a potom ich vybrať — Kto:
 - [ ] **4.3** Návrh: *Čo sa zmenilo?* – nájsť predmet, ktorý na obrázku pribudol alebo zmizol — Kto:
-- [ ] **4.4** Návrh: *Poradie* – zapamätať si poradie farieb alebo čísel — Kto:
+- [x] **4.4** Hra *Poradie farieb* – zapamätať si náhrdelník z korálok a navliecť ho v rovnakom poradí (súbor `js/games/poradie-farieb.js`; názov ešte možno zmeniť) — Kto: isnopko-hub
 - [ ] **4.5** Návrh: *Doplň slovo* – dokončiť známu pieseň, básničku alebo pranostiku — Kto:
 
 ## 5. Celá aplikácia (spoločné súbory – po dohode)
@@ -78,13 +78,17 @@ Značky: `[ ]` voľné / rozrobené · `[x]` hotové · ⚠️ treba sa dohodnú
 - [ ] **5.6** Prehľad postupu (koľko kôl a hviezdičiek za týždeň či mesiac) — Kto:
 - [x] **5.7** Grafická záhrada, v ktorej za každý deň tréningu pribudne kvietok — Kto: isnopko-hub
 - [ ] **5.8** Motivačné ocenenia (napr. za 7 dní po sebe, 50 kôl, prvý rozkvitnutý kvietok) — Kto:
-- [ ] **5.9** Záhrada po mesiacoch, aby nenarástla priveľmi (súbor `js/garden.js`) — Kto:
+- [x] **5.9** Záhrada po mesiacoch, aby nenarástla priveľmi (súbor `js/garden.js`) — Kto: isnopko-hub
   - záhrada ukazuje len kvietky aktuálneho mesiaca (najviac 31, teda 5–6 záhonov),
   - staršie mesiace sa dajú pozrieť tlačidlami „‹ November“ / „December ›“,
   - na konci mesiaca sa kvietky zviažu do kytice, ktorá sa postaví na poličku
     (napr. „Kytica za november – 24 kvietkov“),
   - polička s kyticami sa dá spojiť s ocenením v úlohe 5.8,
+  - na začiatku nového mesiaca sa kytica ukáže s animáciou na celú obrazovku,
   - neskôr možný doplnok: vzhľad záhrady podľa ročného obdobia.
+- [x] **5.10** Testovacia konzola pre vývojárov (súbor `js/test-console.js`) — Kto: isnopko-hub
+  - zapne sa adresou s `?test` na konci, napr. `index.html?test`, seniori ju nevidia,
+  - tlačidlá: animácia kytice, simulácia nového mesiaca, ukážkové dáta, ±1 kolo dnes, vymazanie dát.
 
 ## 6. Testovanie
 

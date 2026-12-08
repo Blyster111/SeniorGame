@@ -267,9 +267,12 @@
       App.garden ? App.garden.homeCard(openGarden) : null,
       el('h2', { class: 'section-title', text: 'Vyberte si hru' })
     ].concat(cards)));
+
+    // Na začiatku nového mesiaca ukáže kyticu za ten predchádzajúci.
+    if (App.garden) App.garden.checkNewBouquet(function () { openGarden({ focusShelf: true }); });
   }
 
-  function openGarden() {
+  function openGarden(opts) {
     clearScreen();
     document.body.setAttribute('data-theme', 'green');
     var body = el('div', { class: 'garden-body' });
@@ -280,7 +283,7 @@
       el('h1', { class: 'game-title', text: 'Moja záhrada' }),
       body
     ]));
-    unmountCurrent = App.garden.mount(body, { goHome: showHome }) || null;
+    unmountCurrent = App.garden.mount(body, { goHome: showHome }, opts && opts.focusShelf ? opts : null) || null;
   }
 
   function startGame(id) {
@@ -404,6 +407,10 @@
     dayKey: dayKey,
     dailyGoal: DAILY_GOAL,
     loadActivity: function () { return loadAll().activity || {}; },
+    // Pre testovaciu konzolu: priamy prístup k uloženým dátam a návrat domov.
+    loadData: loadAll,
+    saveData: saveAll,
+    goHome: function () { showHome(); },
     registerGame: function (game) { games.push(game); },
     loadGameState: function (id, defaults) {
       var all = loadAll();
