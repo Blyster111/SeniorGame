@@ -39,8 +39,6 @@
   ];
 
   var DEFAULT_STATE = { level: 3, window: [], totalStars: 0, rounds: 0, recent: [] };
-  var WINDOW_SIZE = 5;
-  var MIN_ROUNDS_TO_ADAPT = 4;
   var PREP_MS = 1200;
   var MISSES_BEFORE_HINT = 3;
   var DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]];
@@ -83,12 +81,6 @@
     }
   }
 
-  function starsFor(mistakes, replays) {
-    var penalty = mistakes + replays * 2;
-    if (penalty === 0) return 3;
-    return penalty <= 2 ? 2 : 1;
-  }
-
   function svgEl(tag, attrs) {
     var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
     Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
@@ -127,8 +119,6 @@
     var timers = [];
     var round = null;
 
-    var levelLabel = el('span');
-    var starsLabel = el('span', { class: 'stars' });
     var instruction = el('p', { class: 'instruction', 'aria-live': 'polite' });
     var progressFill = el('div', { class: 'progress-fill' });
     var progress = el('div', { class: 'progress' }, [progressFill]);
@@ -143,10 +133,6 @@
     var actions = el('div', { class: 'actions' }, [replayBtn]);
     var resultBox = el('div');
 
-    container.appendChild(el('div', { class: 'topbar' }, [
-      el('button', { class: 'btn btn-secondary', type: 'button', text: '← Domov', onclick: api.goHome }),
-      el('div', { class: 'topbar-info' }, [levelLabel, el('br'), starsLabel])
-    ]));
     [instruction, progress, boardWrap, slots, feedback, actions, resultBox].forEach(function (n) {
       container.appendChild(n);
     });
@@ -163,8 +149,7 @@
     }
 
     function updateTopbar() {
-      levelLabel.textContent = 'Úroveň ' + state.level + ' z ' + LEVELS.length;
-      starsLabel.textContent = '★ ' + state.totalStars;
+      api.setStatus(state.level, LEVELS.length, state.totalStars);
     }
 
     function startRound() {
@@ -299,20 +284,6 @@
       showPath();
     }
 
-    function adaptLevel(success) {
-      state.window = state.window.concat([success]).slice(-WINDOW_SIZE);
-      if (state.window.length < MIN_ROUNDS_TO_ADAPT) return 0;
-      var rate = state.window.filter(Boolean).length / state.window.length;
-      var change = 0;
-      if (rate > 0.8 && state.level < LEVELS.length) change = 1;
-      else if (rate < 0.6 && state.level > 1) change = -1;
-      if (change) {
-        state.level += change;
-        state.window = [];
-      }
-      return change;
-    }
-
     function finishRound() {
       var r = round;
       r.phase = 'done';
@@ -328,40 +299,25 @@
       feedback.textContent = '';
       instruction.textContent = 'Cesta je hotová!';
 
-      var stars = starsFor(r.mistakes, r.replays);
+      var stars = App.starsFor(r.mistakes + r.replays * 2);
       state.totalStars += stars;
       state.rounds++;
       state.recent = state.recent.concat([r.word]).slice(-15);
-      var change = adaptLevel(stars >= 2);
+      var change = App.adaptLevel(state, stars >= 2, LEVELS.length);
       App.saveGameState(GAME_ID, state);
-      starsLabel.textContent = '★ ' + state.totalStars;
+      updateTopbar();
 
-      var title = stars === 3 ? 'Výborne!' : stars === 2 ? 'Veľmi dobre!' : 'Podarilo sa!';
-      var note = change > 0 ? 'Ide vám to skvele – postupujete na úroveň ' + state.level + '.'
-        : change < 0 ? 'Ďalšie kolo bude o niečo ľahšie, nech sa vám hrá príjemne.'
-        : stars === 3 ? 'Prešli ste cestu bez jedinej chyby.'
-        : 'Každé kolo precvičuje vašu pamäť.';
-
-      var starsEl = el('div', {
-        class: 'result-stars', role: 'img',
-        'aria-label': 'Počet hviezdičiek: ' + stars + ' z 3'
+      var panel = App.resultPanel({
+        stars: stars,
+        body: [
+          el('div', { class: 'result-label', text: 'Našli ste slovo' }),
+          el('div', { class: 'result-word', text: r.word })
+        ],
+        note: App.levelNote(change, state.level, stars === 3 ? 'Prešli ste cestu bez jedinej chyby.' : ''),
+        onNext: startRound
       });
-      for (var i = 1; i <= 3; i++) {
-        starsEl.appendChild(el('span', { class: i <= stars ? '' : 'off', text: '★' }));
-      }
-
-      var nextBtn = el('button', {
-        class: 'btn btn-primary btn-big', type: 'button', text: 'Ďalšie', onclick: startRound
-      });
-      resultBox.appendChild(el('div', { class: 'result' }, [
-        el('div', { class: 'result-title', text: title }),
-        el('div', { text: 'Našli ste slovo' }),
-        el('div', { class: 'result-word', text: r.word }),
-        starsEl,
-        el('p', { class: 'result-note', text: note }),
-        el('div', { class: 'actions' }, [nextBtn])
-      ]));
-      nextBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      resultBox.appendChild(panel.node);
+      panel.nextBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
 
     startRound();
@@ -372,10 +328,16 @@
     id: GAME_ID,
     title: 'Cesta písmen',
     description: 'Zapamätajte si cestu na mriežke a prejdite ju po písmenách. Z písmen vznikne slovo.',
-    summary: function (state) {
-      if (!state.rounds) return 'Zatiaľ ste nehrali. Skúste prvé kolo!';
-      return 'Úroveň ' + clampLevel(state.level) + ' · ★ ' + state.totalStars + ' · odohrané kolá: ' + state.rounds;
-    },
+    theme: 'green',
+    preview:
+      '<svg viewBox="-0.1 -0.1 4.2 4.2">' +
+      '<rect x="0" y="0" width="4" height="4" rx="0.3" fill="none" stroke="currentColor" stroke-width="0.08"/>' +
+      '<path d="M1 0V4M2 0V4M3 0V4M0 1H4M0 2H4M0 3H4" stroke="currentColor" stroke-opacity="0.35" stroke-width="0.05"/>' +
+      '<polyline points="0.5,0.5 0.5,1.5 1.5,1.5 1.5,2.5 2.5,2.5 3.1,2.5" fill="none" stroke="#1E2B3A" stroke-width="0.16" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="0.5" cy="0.5" r="0.2" fill="#1E2B3A"/>' +
+      '<polygon points="3.6,2.5 3.05,2.2 3.05,2.8" fill="#1E2B3A"/>' +
+      '</svg>',
+    levels: LEVELS.length,
     mount: mount
   });
 })();
