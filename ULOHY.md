@@ -70,6 +70,7 @@ Značky: `[ ]` voľné / rozrobené · `[x]` hotové · ⚠️ treba sa dohodnú
 - [ ] **4.3** Návrh: *Čo sa zmenilo?* – nájsť predmet, ktorý na obrázku pribudol alebo zmizol — Kto:
 - [x] **4.4** Hra *Poradie farieb* – zapamätať si náhrdelník z korálok a navliecť ho v rovnakom poradí (súbor `js/games/poradie-farieb.js`; názov ešte možno zmeniť) — Kto: isnopko-hub
 - [ ] **4.5** Návrh: *Doplň slovo* – dokončiť známu pieseň, básničku alebo pranostiku — Kto:
+- [ ] **4.6** Hra *Tváre a mená* – zapamätať si 3 až 6 ľudí (tvár, meno, záľuba) a potom priradiť mená k tváram (súbor `js/games/tvare-mena.js`) — Kto: isnopko-hub
 
 ## 5. Celá aplikácia (spoločné súbory – po dohode)
 
