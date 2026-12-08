@@ -141,14 +141,15 @@
   }
 
   var FLOWER =
-    '<svg viewBox="0 0 40 40">' +
-    '<g fill="#F6D6E0" stroke="#A33C62" stroke-width="1.5">' +
-    '<circle cx="20" cy="11" r="7"/><circle cx="29" cy="18" r="7"/><circle cx="25.5" cy="28.5" r="7"/>' +
-    '<circle cx="14.5" cy="28.5" r="7"/><circle cx="11" cy="18" r="7"/></g>' +
-    '<circle cx="20" cy="20.5" r="5.5" fill="#E0A100"/></svg>';
+    '<svg viewBox="0 0 40 40"><g transform="translate(20 20.5)">' +
+    [0, 72, 144, 216, 288].map(function (r) {
+      return '<path d="M0 -2C-8 -5 -11 -14 -6 -17C-3 -18.5 0 -16.5 0 -16.5C0 -16.5 3 -18.5 6 -17C11 -14 8 -5 0 -2Z"' +
+        ' transform="rotate(' + r + ')" fill="#D9A0AC" stroke="#A86F7C" stroke-width="0.9"/>';
+    }).join('') +
+    '<circle r="4.2" fill="#E6CF8A" stroke="#B89A4A" stroke-width="0.7"/></g></svg>';
   var SPROUT =
-    '<svg viewBox="0 0 40 40"><path d="M20 32V20" stroke="#2F6E40" stroke-width="3" stroke-linecap="round"/>' +
-    '<path d="M20 22c-7 0-10-4-10-9 6 0 10 3 10 9zM20 20c0-6 3-9 9-9 0 5-3 9-9 9z" fill="#7DB56E"/></svg>';
+    '<svg viewBox="0 0 40 40"><path d="M20 33Q21 26 20 19" fill="none" stroke="#6F8E62" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M20 24C15 24 11 20 10 14C15 15 19 18 20 24ZM20 20C21 15 25 11 31 11C30 16 26 20 20 20Z" fill="#9DB58C" stroke="#6F8E62" stroke-width="0.8"/></svg>';
 
   function weekCard(stats) {
     var row = el('ol', { class: 'week' });
