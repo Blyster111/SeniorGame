@@ -1127,6 +1127,96 @@ p { margin: 0 0 0.6rem; }
 
 .result-list li.missed { color: var(--ink-soft); font-weight: 400; }
 
+/* ---------- Hra: Čo sa zmenilo? ---------- */
+
+.scene {
+  position: relative;
+  max-width: 520px;
+  margin: 0 auto 6px;
+  aspect-ratio: 2 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--soft);
+  box-shadow: 0 0 0 3px var(--deeper), 0 8px 20px rgba(30, 43, 58, 0.15);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.scene.is-playing { cursor: crosshair; }
+.scene-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.scene-after { opacity: 0; }
+.scene.show-after .scene-after { opacity: 1; }
+.scene-curtain {
+  position: absolute;
+  inset: 0;
+  background: var(--page);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.scene.is-curtain .scene-curtain { opacity: 1; }
+.scene-marks { position: absolute; inset: 0; pointer-events: none; }
+.scene-mark { position: absolute; }
+.scene-mark.is-miss {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  border: 4px solid var(--warn);
+  background: rgba(251, 227, 198, 0.5);
+  animation: miss-pop 0.9s ease-out both;
+}
+.scene-mark.is-hint {
+  border-radius: 24px;
+  border: 4px dashed var(--gold);
+  background: rgba(248, 231, 175, 0.25);
+  animation: hint-breathe 1.6s ease-in-out infinite;
+}
+.scene-mark.is-hint.is-exact {
+  border-radius: 50%;
+  border: 5px solid var(--gold);
+  background: transparent;
+  margin: -14px;
+  padding: 14px;
+  box-sizing: content-box;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9), 0 0 0 9999px rgba(30, 43, 58, 0.25);
+  animation: exact-pulse 1.4s ease-in-out infinite;
+}
+@keyframes exact-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+.scene-mark.is-found {
+  border-radius: 50%;
+  margin: -14px;
+  padding: 14px;
+  box-sizing: content-box;
+  border: 5px solid var(--gold);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.85), 0 0 0 9999px rgba(30, 43, 58, 0.35);
+  animation: found-ring 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.result .btn-secondary { width: 100%; margin-top: 10px; }
+
+@keyframes miss-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  25% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.1); opacity: 0; }
+}
+@keyframes hint-breathe {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+@keyframes found-ring {
+  from { transform: scale(1.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
