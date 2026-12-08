@@ -298,7 +298,10 @@
     root.appendChild(el('div', { class: 'screen game', 'data-theme': game.theme }, [
       el('header', { class: 'game-head' }, [
         el('button', { class: 'btn btn-back', type: 'button', text: '‹ Domov', onclick: showHome }),
-        el('div', { class: 'status' }, [levelEl, starsEl])
+        el('div', { class: 'game-head-right' }, [
+          App.sound ? App.sound.toggleButton() : null,
+          el('div', { class: 'status' }, [levelEl, starsEl])
+        ])
       ]),
       el('h1', { class: 'game-title', text: game.title }),
       body

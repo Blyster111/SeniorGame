@@ -29,21 +29,37 @@
     plus: '<path d="M-2.5 -8H2.5V-2.5H8V2.5H2.5V8H-2.5V2.5H-8V-2.5H-2.5Z"/>'
   };
 
+  // Postup: začína sa 3 korálkami, každé bezchybné kolo pridá ďalšiu, až po 7.
   // extra = koľko farieb navyše (ktoré v predlohe nie sú) je v zásobníku
   var LEVELS = [
-    { beads: 3, extra: 0, repeats: false, showMs: 6000 },
-    { beads: 4, extra: 0, repeats: false, showMs: 6000 },
-    { beads: 4, extra: 1, repeats: false, showMs: 5500 },
+    { beads: 3, extra: 1, repeats: false, showMs: 4500 },
+    { beads: 4, extra: 1, repeats: false, showMs: 5000 },
     { beads: 5, extra: 1, repeats: false, showMs: 5500 },
-    { beads: 5, extra: 2, repeats: true, showMs: 5000 },
-    { beads: 6, extra: 2, repeats: true, showMs: 5000 },
-    { beads: 6, extra: 2, repeats: true, showMs: 4500 },
-    { beads: 7, extra: 3, repeats: true, showMs: 4500 }
+    { beads: 5, extra: 2, repeats: true, showMs: 5500 },
+    { beads: 6, extra: 1, repeats: false, showMs: 6000 },
+    { beads: 6, extra: 2, repeats: true, showMs: 6000 },
+    { beads: 7, extra: 0, repeats: false, showMs: 6500 },
+    { beads: 7, extra: 2, repeats: true, showMs: 6000 }
   ];
+
+  // Rýchlejší postup ako v ostatných hrách: bezchybné kolo = o úroveň vyššie,
+  // menej ako polovica správnych korálok = o úroveň nižšie, inak sa ostáva
+  // (jedna zámena dvoch susedných korálok teda úroveň nezníži).
+  function nextLevel(state, ratio, replays) {
+    var change = 0;
+    if (ratio === 1 && !replays && state.level < LEVELS.length) change = 1;
+    else if (ratio < 0.5 && state.level > 1) change = -1;
+    state.level += change;
+    return change;
+  }
 
   var DEFAULT_STATE = { level: 1, window: [], totalStars: 0, rounds: 0 };
   var TIP_ROUNDS = 3;
   var PREP_MS = 900;
+
+  var MARK_STEP_MS = 380;
+
+  function sfx(name, opts) { if (App.sound) App.sound.play(name, opts); }
 
   function rand(n) { return Math.floor(Math.random() * n); }
 
@@ -199,6 +215,7 @@
       doneBtn.hidden = true;
       replayBtn.hidden = true;
       instruction.textContent = 'Zapamätajte si poradie korálok zľava doprava.';
+      sfx('show');
 
       progress.classList.add('active');
       progressFill.style.transition = 'none';
@@ -214,6 +231,7 @@
       if (r.phase !== 'show') return;
       clearTimeout(r.showTimer);
       r.phase = 'play';
+      sfx('cover');
       progress.classList.remove('active');
       patternBox.classList.add('is-covered');
       answerBox.hidden = false;
@@ -264,6 +282,7 @@
       var i = r.answer.indexOf(null);
       if (i === -1) return;
       r.answer[i] = c;
+      sfx('bead', { step: i });
       feedback.textContent = '';
       renderAnswer();
       if (r.answer.indexOf(null) === -1) {
@@ -276,8 +295,18 @@
       var r = round;
       if (r.phase !== 'play') return;
       r.answer[i] = null;
+      sfx('remove');
       feedback.textContent = '';
       renderAnswer();
+    }
+
+    function levelNote(change, n) {
+      var cfg = LEVELS[state.level - 1];
+      if (change > 0 && cfg.beads > n) return 'Výborne! Ďalší náhrdelník bude mať ' + cfg.beads + ' ' + App.plural(cfg.beads, 'korálku', 'korálky', 'korálok') + '.';
+      if (change > 0) return 'Výborne! Ďalší náhrdelník bude o niečo náročnejší.';
+      if (change < 0) return 'Ďalší náhrdelník bude o niečo ľahší, nech sa vám hrá príjemne.';
+      if (state.level === LEVELS.length) return 'Ste na najvyššej úrovni. Klobúk dole!';
+      return 'Keď navlečiete celý náhrdelník bez chyby, pribudne ďalšia korálka.';
     }
 
     function check() {
@@ -285,12 +314,18 @@
       if (r.phase !== 'play' || r.answer.indexOf(null) !== -1) return;
       r.phase = 'done';
       var correct = 0;
+      var rightSoFar = 0;
+      // Korálky sa označia postupne zľava doprava, každá so svojím zvukom.
       Array.prototype.forEach.call(answerRow.children, function (slot, i) {
         var ok = r.answer[i] === r.pattern[i];
         if (ok) correct++;
         slot.disabled = true;
-        slot.classList.add(ok ? 'is-right' : 'is-wrong');
         slot.setAttribute('aria-label', (i + 1) + '. miesto: ' + beadLabel(r.answer[i]) + (ok ? ', správne' : ', malo tu byť: ' + beadLabel(r.pattern[i])));
+        later(function () {
+          slot.classList.add(ok ? 'is-right' : 'is-wrong');
+          if (ok) sfx('right', { step: rightSoFar++ });
+          else sfx('wrong');
+        }, 300 + i * MARK_STEP_MS);
       });
       patternBox.classList.remove('is-covered');
       patternBox.classList.add('is-compare');
@@ -298,28 +333,34 @@
       actions.hidden = true;
       feedback.textContent = '';
       var n = r.pattern.length;
-      instruction.textContent = correct === n ? 'Presne podľa predlohy!' : 'Porovnajte svoj náhrdelník s predlohou.';
+      instruction.textContent = 'Porovnajte svoj náhrdelník s predlohou.';
+      var marksDone = 300 + n * MARK_STEP_MS + 150;
 
       // Hviezdičky podľa podielu správnych korálok; každé zopakovanie predlohy uberie jednu.
       var ratio = correct / n;
       var stars = Math.max(1, (ratio === 1 ? 3 : ratio >= 0.6 ? 2 : 1) - r.replays);
       state.totalStars += stars;
       state.rounds++;
-      var change = App.adaptLevel(state, stars >= 2, LEVELS.length);
+      var change = nextLevel(state, ratio, r.replays);
       App.saveGameState(GAME_ID, state);
       updateStatus();
 
-      var panel = App.resultPanel({
-        stars: stars,
-        body: [el('div', {
-          class: 'result-label',
-          text: 'Správne navlečené: ' + correct + ' z ' + n + ' korálok.'
-        })],
-        note: App.levelNote(change, state.level, correct === n && !r.replays ? 'Všetky korálky sú presne na svojom mieste.' : ''),
-        onNext: startRound
-      });
-      resultBox.appendChild(panel.node);
-      later(function () { panel.node.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 500);
+      // Výsledok až po označení všetkých korálok.
+      later(function () {
+        if (correct === n) instruction.textContent = 'Presne podľa predlohy!';
+        sfx(stars === 3 ? 'perfect' : stars === 2 ? 'good' : 'tryAgain');
+        var panel = App.resultPanel({
+          stars: stars,
+          body: [el('div', {
+            class: 'result-label',
+            text: 'Správne navlečené: ' + correct + ' z ' + n + ' korálok.'
+          })],
+          note: levelNote(change, n),
+          onNext: startRound
+        });
+        resultBox.appendChild(panel.node);
+        later(function () { panel.node.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 500);
+      }, marksDone);
     }
 
     startRound();

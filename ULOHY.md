@@ -71,7 +71,10 @@ Značky: `[ ]` voľné / rozrobené · `[x]` hotové · ⚠️ treba sa dohodnú
 ## 5. Celá aplikácia (spoločné súbory – po dohode)
 
 - [ ] **5.1** Nastavenia: väčšie / menšie písmo, zvuk zap./vyp. — Kto:
-- [ ] **5.2** Zvuky pri správnej odpovedi a na konci kola (jemné, vypínateľné) — Kto:
+- [ ] **5.2** Zvuky pri správnej odpovedi a na konci kola (jemné, vypínateľné) — Kto: isnopko-hub (rozrobené)
+  - hotové: spoločný zvukový modul `js/sound.js` a tlačidlo zvuku v hlavičke každej hry,
+  - hotové: zvuky v hre *Poradie farieb*,
+  - zostáva: zvuky v hrách *Cesta písmen* a *Spoj, čo k sebe patrí* (stačí volať `App.sound.play(...)`) a pri kytici.
 - [ ] **5.3** Možnosť vymazať postup a začať odznova (s potvrdením) — Kto:
 - [ ] **5.4** Fungovanie bez internetu: písma sú teraz z internetu, offline sa použije náhradné písmo — Kto:
 - [ ] **5.5** Pridanie na plochu mobilu ako aplikácia (ikona, PWA) — Kto:
